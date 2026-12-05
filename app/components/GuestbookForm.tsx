@@ -12,6 +12,8 @@ import {
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
+const INITIAL_VISIBLE = 5;
+
 type GuestMessage = {
   id: string;
   name: string;
@@ -30,6 +32,7 @@ export default function GuestbookForm() {
   } | null>(null);
   const [messages, setMessages] = useState<GuestMessage[]>([]);
   const [loadError, setLoadError] = useState("");
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     const messagesQuery = query(
@@ -47,8 +50,7 @@ export default function GuestbookForm() {
             id: doc.id,
             ...(doc.data() as Omit<GuestMessage, "id">),
           }))
-          .filter((item) => item.approved === true)
-          .slice(0, 12);
+          .filter((item) => item.approved === true);
 
         setMessages(publicMessages);
       },
@@ -199,7 +201,7 @@ export default function GuestbookForm() {
 
         {messages.length > 0 ? (
           <div className="space-y-4">
-            {messages.map((item) => (
+            {(showAll ? messages : messages.slice(0, INITIAL_VISIBLE)).map((item) => (
               <article
                 key={item.id}
                 className="rounded-sm border border-[#C9A227]/20 bg-[#FFFDF8]/85 p-5 shadow-sm"
@@ -215,6 +217,21 @@ export default function GuestbookForm() {
                 </p>
               </article>
             ))}
+
+            {messages.length > INITIAL_VISIBLE && (
+              <div className="pt-2 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((value) => !value)}
+                  aria-expanded={showAll}
+                  className="inline-flex items-center justify-center rounded-sm border border-[#C9A227] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#4B2E20] transition hover:bg-[#C9A227]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A227]"
+                >
+                  {showAll
+                    ? "Show fewer messages"
+                    : `View more messages (${messages.length - INITIAL_VISIBLE})`}
+                </button>
+              </div>
+            )}
           </div>
         ) : (
           <div className="rounded-sm border border-dashed border-[#C9A227]/35 p-8 text-center">
