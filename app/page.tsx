@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Countdown from "./components/countdown";
-import WeddingGallery from "./components/WeddingGallery";
 import WeddingMemories from "./components/WeddingMemories";
 import GuestbookForm from "./components/GuestbookForm";
 import { wedding } from "@/lib/wedding-details";
@@ -1052,100 +1051,6 @@ export default function Home() {
 
 {/* Featured personal videos and photo collection */}
 <WeddingMemories />
-
-{/* =====================================================
-    #8 — WEDDING GALLERY
-===================================================== */}
-<section className="relative overflow-hidden bg-[#FFFDF8] px-5 py-24">
-  {/* Decorative background */}
-  <div className="pointer-events-none absolute inset-0">
-    <div className="absolute left-[-80px] top-24 h-48 w-48 rounded-full border border-[#C9A227]/15" />
-
-    <div className="absolute right-[-80px] bottom-24 h-48 w-48 rounded-full border border-[#064E3B]/10" />
-
-    <span className="absolute left-[10%] top-[20%] text-[#C9A227]/40">
-      ✦
-    </span>
-
-    <span className="absolute right-[12%] top-[55%] text-[#064E3B]/30">
-      ✦
-    </span>
-  </div>
-
-  <div className="relative mx-auto max-w-xl">
-    {/* Heading */}
-    <div className="text-center">
-      <motion.p
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-[9px] uppercase tracking-[0.45em] text-[#064E3B]"
-      >
-        Moments of love
-      </motion.p>
-
-      <motion.h2
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.15, duration: 0.6 }}
-        className="mt-4 font-serif text-4xl text-[#4B2E20] sm:text-5xl"
-      >
-        Our Photos
-      </motion.h2>
-
-      <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.3, duration: 0.7 }}
-        className="mx-auto my-7 h-px w-16 bg-[#C9A227]"
-      />
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.4 }}
-        className="font-serif text-lg italic leading-7 text-[#4B2E20]/60"
-      >
-        A few moments from our journey
-        <br />
-        to forever.
-      </motion.p>
-    </div>
-
-    {/* Personal wedding photos and guest-uploaded memories */}
-    <motion.div
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7 }}
-      className="mt-12"
-    >
-      <WeddingGallery />
-    </motion.div>
-
-    {/* Bottom message */}
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay: 0.9 }}
-      className="mt-12 text-center"
-    >
-      <span className="text-[#C9A227]">✦</span>
-
-      <p className="mt-4 font-serif text-sm italic text-[#4B2E20]/55">
-        One wedding.
-        <br />
-        Hundreds of memories.
-      </p>
-    </motion.div>
-  </div>
-</section>
-
 
 {/* =====================================================
     #10 — DIGITAL GUESTBOOK

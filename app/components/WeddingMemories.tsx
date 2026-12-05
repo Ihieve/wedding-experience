@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
+import PhotoLightbox from "./PhotoLightbox";
 
 const photos = [
   {
@@ -93,6 +95,8 @@ const videos = [
 ];
 
 export default function WeddingMemories() {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
   return (
     <section
       id="memories"
@@ -191,48 +195,53 @@ export default function WeddingMemories() {
           ))}
         </div>
 
-        {/* Gallery divider */}
-        <div className="mt-16 flex items-center gap-4">
-          <div className="h-px flex-1 bg-[#C9A227]/50" />
-
-          <h3 className="font-serif text-2xl text-[#4B2E20] sm:text-3xl">
-            Captured moments
-          </h3>
-
-          <div className="h-px flex-1 bg-[#C9A227]/50" />
-        </div>
-
-        {/* Slow sliding photo gallery */}
+        {/* Slow sliding photo gallery; tap a photo to view it full screen */}
         <div
-          className="wedding-memory-marquee mt-8"
-          aria-label="Continuously sliding wedding photo gallery"
+          className="wedding-memory-marquee mt-14"
+          role="region"
+          aria-label="Sliding wedding photo gallery"
         >
           <div className="wedding-memory-track">
-            {[...photos, ...photos].map((photo, index) => (
-              <figure
-                key={`${photo.src}-${index}`}
-                className="wedding-memory-slide"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading={index < photos.length ? "eager" : "lazy"}
-                  decoding="async"
-                  draggable={false}
-                />
-              </figure>
-            ))}
+            {[...photos, ...photos].map((photo, index) => {
+              // The second copy only exists for the seamless loop, so hide it from keyboard and screen readers.
+              const isDuplicate = index >= photos.length;
+              return (
+                <button
+                  key={`${photo.src}-${index}`}
+                  type="button"
+                  className="wedding-memory-slide"
+                  onClick={() => setSelectedIndex(index % photos.length)}
+                  aria-label={`View photo: ${photo.alt}`}
+                  aria-hidden={isDuplicate || undefined}
+                  tabIndex={isDuplicate ? -1 : 0}
+                >
+                  <img
+                    src={photo.src}
+                    alt=""
+                    loading={isDuplicate ? "lazy" : "eager"}
+                    decoding="async"
+                    draggable={false}
+                  />
+                </button>
+              );
+            })}
           </div>
         </div>
 
         <p className="mt-4 text-center text-xs text-[#4B2E20]/55">
-          A continuous stream of our favorite moments · Swipe to explore
+          A continuous stream of our favorite moments · Tap a photo to view it full screen
         </p>
 
         <p className="mt-5 text-center text-xs text-[#4B2E20]/55">
           With love, Blessing &amp; Gideon · 23 December 2026
         </p>
       </div>
+
+      <PhotoLightbox
+        photos={photos}
+        index={selectedIndex}
+        onChange={setSelectedIndex}
+      />
 
       {/* Slower carousel animation */}
       <style jsx global>{`

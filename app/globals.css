@@ -337,8 +337,18 @@ button {
   object-position: center;
   transition: transform 650ms ease;
 }
-.wedding-memory-slide:hover img {
+.wedding-memory-slide:hover img,
+.wedding-memory-slide:focus-visible img {
   transform: scale(1.045);
+}
+button.wedding-memory-slide {
+  display: block;
+  cursor: zoom-in;
+  font: inherit;
+}
+button.wedding-memory-slide:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 3px;
 }
 @keyframes wedding-memory-slide {
   from { transform: translateX(0); }
