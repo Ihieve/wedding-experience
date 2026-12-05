@@ -3,8 +3,10 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { wedding } from "@/lib/wedding-details";
 
-const weddingDate = new Date("2026-12-23T00:00:00");
+// Church service start in West Africa Time, so every visitor counts to the same moment.
+const weddingDate = new Date(wedding.ceremonyStartISO);
 
 function getTimeLeft() {
   const difference = weddingDate.getTime() - new Date().getTime();

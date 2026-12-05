@@ -1,1 +1,10 @@
 node_modules
+
+# Next.js build output and dev cache
+/.next/
+
+# macOS
+.DS_Store
+
+# TypeScript incremental build info
+*.tsbuildinfo

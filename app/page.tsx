@@ -7,6 +7,7 @@ import WeddingCamera from "./components/WeddingCamera";
 import WeddingGallery from "./components/WeddingGallery";
 import WeddingMemories from "./components/WeddingMemories";
 import GuestbookForm from "./components/GuestbookForm";
+import { wedding } from "@/lib/wedding-details";
 
 export default function Home() {
   const [isOpening, setIsOpening] = useState(false);
@@ -670,7 +671,7 @@ export default function Home() {
                   <div className="rounded-2xl border border-[#C9A227]/50 bg-[#FFFDF8]/65 px-5 py-6 shadow-2xl shadow-[#4B2E20]/10 backdrop-blur-sm dark:bg-[#10251D]/60 sm:px-7 sm:py-8">
                     <p className="font-serif text-base leading-7 text-[#4B2E20]/90 sm:text-lg dark:text-[#FFF5DE]/90">We have found our Blessing, and we are coming together as one. With grateful hearts and God’s grace, we invite you to share in this beautiful new beginning.</p>
                     <p className="mt-5 text-[10px] uppercase tracking-[0.25em] text-[#064E3B] sm:text-xs sm:tracking-[0.3em] dark:text-[#D9C17A]">Wednesday · 23 December 2026</p>
-                    <p className="mt-3 font-serif text-sm leading-6 text-[#4B2E20]/80 dark:text-[#FFF5DE]/80">Church service at 9:00 AM · Reception follows immediately</p>
+                    <p className="mt-3 font-serif text-sm leading-6 text-[#4B2E20]/80 dark:text-[#FFF5DE]/80">Church service at {wedding.church.time} · Reception follows immediately</p>
                     <a href="/Blessing%20%26%20Gideon.pdf" download className="mt-7 inline-flex items-center justify-center rounded-sm border border-[#C9A227] bg-[#4B2E20] px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white shadow-lg transition-colors hover:bg-[#064E3B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9A227]">Download invitation PDF</a>
                   </div>
                 </div>
@@ -874,17 +875,17 @@ export default function Home() {
       <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="wedding-day-schedule-card flex gap-5 rounded-sm border border-[#C9A227]/25 bg-[#FFFDF8] p-5 shadow-[0_10px_30px_rgba(75,46,32,0.06)] sm:p-6">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C9A227] text-xl text-[#C9A227]">♡</div>
         <div className="min-w-0 flex-1">
-          <p className="text-[9px] uppercase tracking-[0.3em] text-[#064E3B]">9:00 AM</p>
+          <p className="text-[9px] uppercase tracking-[0.3em] text-[#064E3B]">{wedding.church.time}</p>
           <h3 className="mt-2 font-serif text-xl text-[#4B2E20]">Church Service</h3>
-          <p className="mt-2 text-sm leading-6 text-[#4B2E20]/65">RCCG Aroma of Christ Parish, Behind Acropolis Park, APO Resettlement, APO, Abuja.</p>
+          <p className="mt-2 text-sm leading-6 text-[#4B2E20]/65">{wedding.church.name}, {wedding.church.address}.</p>
         </div>
       </motion.div>
       <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.15, duration: 0.6 }} className="wedding-day-schedule-card flex gap-5 rounded-sm border border-[#C9A227]/25 bg-[#FFFDF8] p-5 shadow-[0_10px_30px_rgba(75,46,32,0.06)] sm:p-6">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C9A227] text-xl text-[#C9A227]">♩</div>
         <div className="min-w-0 flex-1">
-          <p className="text-[9px] uppercase tracking-[0.3em] text-[#064E3B]">Immediately after the church service</p>
+          <p className="text-[9px] uppercase tracking-[0.3em] text-[#064E3B]">{wedding.reception.timing}</p>
           <h3 className="mt-2 font-serif text-xl text-[#4B2E20]">Reception</h3>
-          <p className="mt-2 text-sm leading-6 text-[#4B2E20]/65">Hotel De Bently, 892 Ngozi Okonjo-Iweala Way, Utako, Abuja.</p>
+          <p className="mt-2 text-sm leading-6 text-[#4B2E20]/65">{wedding.reception.name}, {wedding.reception.address}.</p>
         </div>
       </motion.div>
     </div>
@@ -1029,15 +1030,15 @@ export default function Home() {
           <span className="mt-1 text-[#C9A227]">⌖</span>
 
           <p className="text-sm leading-6 text-[#4B2E20]/65">
-            <strong>Church:</strong> RCCG Aroma of Christ Parish, Behind Acropolis Park, APO Resettlement, APO, Abuja.
+            <strong>Church ({wedding.church.time}):</strong> {wedding.church.name}, {wedding.church.address}.
             <br /><br />
-            <strong>Reception:</strong> Hotel De Bently, 892 Ngozi Okonjo-Iweala Way, Utako, Abuja.
+            <strong>Reception:</strong> {wedding.reception.name}, {wedding.reception.address}.
           </p>
         </div>
 
         {/* Directions button */}
         <a
-          href="https://www.google.com/maps/search/?api=1&query=Hotel+De+Bently%2C+892+Ngozi+Okonjo-Iweala+Way%2C+Utako%2C+Abuja"
+          href={wedding.reception.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-sm bg-[#4B2E20] px-6 py-4 text-[10px] font-medium uppercase tracking-[0.25em] text-[#FFFDF8] transition-all duration-300 hover:bg-[#064E3B] sm:w-auto"
@@ -1046,7 +1047,7 @@ export default function Home() {
           Reception Directions
         </a>
         <a
-          href="https://www.google.com/maps/search/?api=1&query=RCCG+Aroma+of+Christ+Parish%2C+Behind+Acropolis+Park%2C+APO+Resettlement%2C+Abuja"
+          href={wedding.church.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-3 inline-flex w-full items-center justify-center gap-3 rounded-sm border border-[#4B2E20]/20 bg-[#FFFDF8] px-6 py-4 text-[10px] font-medium uppercase tracking-[0.25em] text-[#4B2E20] transition-all duration-300 hover:border-[#064E3B] hover:text-[#064E3B] sm:ml-3 sm:mt-7 sm:w-auto"
@@ -1389,7 +1390,7 @@ export default function Home() {
       <h2 className="mt-4 font-serif text-4xl text-[#4B2E20] sm:text-5xl">Guestbook</h2>
       <div className="mx-auto my-7 h-px w-16 bg-[#C9A227]" />
       <p className="font-serif text-lg italic leading-7 text-[#4B2E20]/70">
-        Your words will become part of our forever memories.<br />Choose whether to share them publicly or keep them private.
+        Your words will become part of our forever memories.<br />Every message is shared in our public guestbook.
       </p>
     </div>
     <GuestbookForm />
