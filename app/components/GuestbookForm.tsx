@@ -156,8 +156,8 @@ export default function GuestbookForm() {
               role="status"
               className={`rounded-sm p-3 text-sm ${
                 status.type === "success"
-                  ? "bg-emerald-50 text-emerald-900"
-                  : "bg-red-50 text-red-800"
+                  ? "guestbook-status guestbook-status--success"
+                  : "guestbook-status guestbook-status--error"
               }`}
             >
               {status.text}
@@ -167,7 +167,7 @@ export default function GuestbookForm() {
           {loadError && (
             <p
               role="alert"
-              className="rounded-sm bg-red-50 p-3 text-sm text-red-800"
+              className="guestbook-status guestbook-status--error rounded-sm p-3 text-sm"
             >
               Messages could not load: {loadError}
             </p>

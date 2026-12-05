@@ -412,6 +412,13 @@ button {
 }
 .dark-theme input::placeholder,
 .dark-theme textarea::placeholder { color: #b8aa96; }
+
+/* Guestbook success/error messages, readable in both themes. */
+.guestbook-status { border: 1px solid; }
+.guestbook-status--success { color: #064e3b; background-color: #e8f3ee; border-color: rgba(6, 78, 59, 0.25); }
+.guestbook-status--error { color: #8a2a1e; background-color: #fbeeeb; border-color: rgba(138, 42, 30, 0.25); }
+.dark-theme .guestbook-status--success { color: #dff3e8 !important; background-color: rgba(6, 78, 59, 0.55) !important; border-color: rgba(91, 177, 146, 0.5); }
+.dark-theme .guestbook-status--error { color: #fbe0da !important; background-color: rgba(138, 42, 30, 0.4) !important; border-color: rgba(240, 140, 120, 0.45); }
 .dark-theme .wedding-memory-slide { background: #172923; border-color: rgba(201, 162, 39, 0.4); }
 .dark-theme .wedding-memory-slide figcaption { color: #f1e7d5; }
 
