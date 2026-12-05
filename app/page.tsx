@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Countdown from "./components/countdown";
-import WeddingCamera from "./components/WeddingCamera";
 import WeddingGallery from "./components/WeddingGallery";
 import WeddingMemories from "./components/WeddingMemories";
 import GuestbookForm from "./components/GuestbookForm";
@@ -1126,107 +1125,6 @@ export default function Home() {
       className="mt-12"
     >
       <WeddingGallery />
-    </motion.div>
-
-    {/* =================================================
-        #9 — GUEST MEMORIES
-    ================================================= */}
-    <motion.div
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: 0.4, duration: 0.7 }}
-      className="mt-16 overflow-hidden rounded-sm border border-[#C9A227]/25 bg-[#FFFDF8]"
-    >
-      {/* Top */}
-      <div className="relative px-6 pb-8 pt-9 text-center">
-        <div className="absolute left-5 top-5 text-[#C9A227]/40">
-          ✦
-        </div>
-
-        <div className="absolute right-5 top-5 text-[#064E3B]/30">
-          ✦
-        </div>
-
-        {/* Camera icon */}
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#C9A227] bg-[#FFFDF8]">
-          <svg
-            viewBox="0 0 64 64"
-            className="h-8 w-8 text-[#4B2E20]"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect
-              x="10"
-              y="18"
-              width="44"
-              height="32"
-              rx="5"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            />
-
-            <circle
-              cx="32"
-              cy="34"
-              r="9"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            />
-
-            <path
-              d="M23 18L26 13H38L41 18"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-
-            <circle
-              cx="46"
-              cy="25"
-              r="2"
-              fill="currentColor"
-            />
-          </svg>
-        </div>
-
-        <p className="mt-6 text-[9px] uppercase tracking-[0.4em] text-[#064E3B]">
-          Your memories matter
-        </p>
-
-        <h3 className="mt-3 font-serif text-3xl text-[#4B2E20]">
-          See It Through Your Eyes
-        </h3>
-
-        <p className="mx-auto mt-4 max-w-sm font-serif text-sm leading-6 text-[#4B2E20]/60">
-          Take a photo, capture a moment and share it with us.
-          Your memories will become part of our wedding story.
-        </p>
-      </div>
-
-      {/* Guest photo upload area */}
-      <div className="border-t border-[#C9A227]/20 bg-[#FFFDF8]/60 p-6">
-        <div className="rounded-sm border border-dashed border-[#C9A227]/40 px-5 py-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#4B2E20] text-[#C9A227]">
-            +
-          </div>
-
-          <h4 className="mt-4 font-serif text-xl text-[#4B2E20]">
-            Share Your Photos
-          </h4>
-
-          <p className="mt-2 text-xs leading-5 text-[#4B2E20]/50">
-            Upload your favorite moments from
-            <br />
-            Blessing Gabriel & Gideon Ihieve's special day.
-          </p>
-
-          {/* Guest photo uploader */}
-         <div className="mt-6">
-  <WeddingCamera />
-</div>
-        </div>
-      </div>
     </motion.div>
 
     {/* Bottom message */}
