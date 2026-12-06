@@ -82,6 +82,38 @@ const photos = [
     src: "/wedding-media/wedding-2026-10-28-10.07.02.webp",
     alt: "A close-up of the couple's hands and engagement ring",
   },
+  {
+    src: "/wedding-media/memory-01.jpg",
+    alt: "A black and white selfie of Blessing and Gideon",
+  },
+  {
+    src: "/wedding-media/memory-02.jpg",
+    alt: "Blessing and Gideon standing by a blue car",
+  },
+  {
+    src: "/wedding-media/memory-03.jpg",
+    alt: "Blessing smiling beside Gideon in white",
+  },
+  {
+    src: "/wedding-media/memory-04.jpg",
+    alt: "Blessing waving beside Gideon on a day out",
+  },
+  {
+    src: "/wedding-media/memory-05.jpg",
+    alt: "Gideon and Blessing together against a pink wall",
+  },
+  {
+    src: "/wedding-media/memory-06.jpg",
+    alt: "Gideon celebrating with Blessing on her graduation day",
+  },
+  {
+    src: "/wedding-media/memory-07.jpg",
+    alt: "A close selfie of Blessing and Gideon",
+  },
+  {
+    src: "/wedding-media/memory-08.jpg",
+    alt: "Another selfie of the couple",
+  },
 ];
 
 const videos = [
