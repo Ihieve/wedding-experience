@@ -538,3 +538,21 @@ button.wedding-memory-slide:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .wedding-color-swing { animation: none !important; }
 }
+
+/* Our Story cards hang and swing like the colour cards, a little more gently so the text stays easy to read. */
+.story-swing {
+  transform-origin: top center;
+  animation: story-sway 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+.story-swing-2 { animation-delay: -1.2s; }
+.story-swing-3 { animation-delay: -2.4s; }
+.story-swing:hover,
+.story-swing:focus-within { animation-play-state: paused; }
+@keyframes story-sway {
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  50% { transform: rotate(1deg) translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-swing { animation: none !important; }
+}

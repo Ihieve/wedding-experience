@@ -6,6 +6,7 @@ import Countdown from "./components/countdown";
 import WeddingMemories from "./components/WeddingMemories";
 import GuestbookForm from "./components/GuestbookForm";
 import { HASHTAG, wedding } from "@/lib/wedding-details";
+import OurStory from "./components/OurStory";
 
 export default function Home() {
   const [isOpening, setIsOpening] = useState(false);
@@ -678,6 +679,9 @@ export default function Home() {
 
             {/* Countdown */}
             <Countdown />
+
+            {/* Our Story */}
+            <OurStory />
             
 
 {/* =====================================================
