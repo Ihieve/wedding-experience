@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Countdown from "./components/countdown";
 import WeddingMemories from "./components/WeddingMemories";
 import GuestbookForm from "./components/GuestbookForm";
-import { wedding } from "@/lib/wedding-details";
+import { HASHTAG, wedding } from "@/lib/wedding-details";
 
 export default function Home() {
   const [isOpening, setIsOpening] = useState(false);
@@ -459,7 +459,7 @@ export default function Home() {
                 </div>
 
                 <p className="mt-2 text-[8px] uppercase tracking-[0.15em] text-[#4B2E20]/40 sm:mt-3 sm:text-[9px] sm:tracking-[0.2em]">
-                  Blessing Gabriel & Gideon Ihieve
+                  {HASHTAG}
                 </p>
               </motion.div>
             </motion.div>
@@ -1217,7 +1217,7 @@ export default function Home() {
       </div>
 
       <h3 className="mt-5 font-serif text-2xl text-[#4B2E20]">
-        Blessing Gabriel & Gideon Ihieve
+        {HASHTAG}
       </h3>
 
       <p className="mt-2 text-[9px] uppercase tracking-[0.3em] text-[#064E3B]">

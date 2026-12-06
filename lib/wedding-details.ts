@@ -4,7 +4,9 @@
 const mapsSearch = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
-export const SITE_URL = "https://wedding-experience-one.vercel.app";
+export const SITE_URL = "https://blessdeon2026.vercel.app";
+
+export const HASHTAG = "BlessDeon 2026";
 
 export const wedding = {
   bride: "Blessing Gabriel",

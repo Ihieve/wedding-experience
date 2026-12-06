@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import PhotoLightbox from "./PhotoLightbox";
+import { HASHTAG } from "@/lib/wedding-details";
 
 const photos = [
   {
@@ -233,7 +234,7 @@ export default function WeddingMemories() {
         </p>
 
         <p className="mt-5 text-center text-xs text-[#4B2E20]/55">
-          With love, Blessing &amp; Gideon · 23 December 2026
+          With love, {HASHTAG} · Wednesday, 23 December
         </p>
       </div>
 
