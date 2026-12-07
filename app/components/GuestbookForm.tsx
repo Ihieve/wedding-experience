@@ -113,7 +113,8 @@ export default function GuestbookForm() {
 
   return (
     <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-      <div className="rounded-sm border border-[#C9A227]/30 bg-white/50 p-6 sm:p-8">
+      {/* On wide screens, start the form level with the first message rather than the list heading. */}
+      <div className="rounded-sm border border-[#C9A227]/30 bg-white/50 p-6 sm:p-8 lg:mt-[4.6rem]">
         <p className="text-[9px] uppercase tracking-[0.35em] text-[#B77931]">
           A note for the couple
         </p>
