@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Countdown from "./components/countdown";
 import WeddingMemories from "./components/WeddingMemories";
 import GuestbookForm from "./components/GuestbookForm";
@@ -14,6 +14,31 @@ export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isThemeLoaded, setIsThemeLoaded] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [accountCopied, setAccountCopied] = useState(false);
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Copy the gift account number, show "Copied" briefly, then go back to "Copy".
+  async function copyAccountNumber() {
+    const number = "8109239243";
+    try {
+      await navigator.clipboard.writeText(number);
+    } catch {
+      // Fallback for browsers without the Clipboard API.
+      const field = document.createElement("textarea");
+      field.value = number;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const ok = document.execCommand("copy");
+      field.remove();
+      if (!ok) return;
+    }
+    setAccountCopied(true);
+    if (copiedTimer.current) clearTimeout(copiedTimer.current);
+    copiedTimer.current = setTimeout(() => setAccountCopied(false), 2500);
+  }
 
   // Read the saved preference before writing anything back. This avoids the
   // initial light-mode render overwriting a previously saved dark preference.
@@ -1109,7 +1134,7 @@ export default function Home() {
           <p className="text-[9px] uppercase tracking-[0.25em] text-[#FFFDF8]/55">Account number</p>
           <div className="mt-1 flex items-center justify-between gap-3">
             <p className="text-xl tracking-wider text-[#FFFDF8]">8109239243</p>
-            <button type="button" onClick={() => navigator.clipboard?.writeText("8109239243")} className="rounded-sm border border-[#C9A227]/60 px-4 py-2 text-[9px] uppercase tracking-[0.2em] text-[#C9A227] transition hover:bg-[#C9A227]/10">Copy number</button>
+            <button type="button" onClick={copyAccountNumber} aria-live="polite" aria-label={accountCopied ? "Account number copied" : "Copy account number"} className={`min-w-[6.5rem] rounded-sm border px-4 py-2 text-[9px] uppercase tracking-[0.2em] transition ${accountCopied ? "border-[#C9A227] bg-[#C9A227] text-[#4B2E20]" : "border-[#C9A227]/60 text-[#C9A227] hover:bg-[#C9A227]/10"}`}>{accountCopied ? "Copied ✓" : "Copy"}</button>
           </div>
         </div>
       </div>
