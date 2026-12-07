@@ -141,7 +141,7 @@ export default function WeddingMemories() {
         className="pointer-events-none absolute inset-0 -z-20 overflow-hidden"
       >
         <video
-          className="h-full w-full object-cover opacity-25"
+          className="h-full w-full object-cover object-[center_15%] opacity-25"
           autoPlay
           muted
           loop

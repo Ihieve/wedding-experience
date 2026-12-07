@@ -62,7 +62,8 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  /* The videos are portrait; on wide screens only a band is shown, so keep the top (where the faces are) in view. */
+  object-position: center 15%;
   opacity: 0;
   filter: saturate(0.82);
 }
@@ -88,7 +89,6 @@ button {
   100% { opacity: 0; }
 }
 
-.invitation-background-video { object-position: center; }
 
 /* Keep the video visible while preserving contrast for the invitation and page copy. */
 .wedding-video-wash {
