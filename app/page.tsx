@@ -1053,6 +1053,70 @@ export default function Home() {
   </div>
 </section>
 
+{/* =====================================================
+    #12 — GIFTS & SUPPORT
+===================================================== */}
+<section className="relative overflow-hidden bg-[#4B2E20] px-5 py-24 text-center">
+  <div className="pointer-events-none absolute inset-0">
+    <div className="absolute left-1/2 top-0 h-14 w-px -translate-x-1/2 bg-[#C9A227]/30" />
+
+    <div className="absolute bottom-0 left-1/2 h-14 w-px -translate-x-1/2 bg-[#C9A227]/30" />
+
+    <span className="absolute left-[15%] top-[25%] text-[#C9A227]/40">
+      ✦
+    </span>
+
+    <span className="absolute right-[15%] bottom-[25%] text-[#C9A227]/40">
+      ✦
+    </span>
+  </div>
+
+  <div className="relative mx-auto max-w-xl">
+    <p className="text-[9px] uppercase tracking-[0.45em] text-[#C9A227]">
+      A little something
+    </p>
+
+    <h2 className="mt-4 font-serif text-4xl text-[#FFFDF8] sm:text-5xl">
+      Gifts & Support
+    </h2>
+
+    <div className="mx-auto my-7 h-px w-16 bg-[#C9A227]" />
+
+    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#C9A227] text-2xl text-[#C9A227]">
+      ♡
+    </div>
+
+    <p className="mx-auto mt-7 max-w-sm font-serif text-lg italic leading-8 text-[#FFFDF8]/70">
+      Your presence, prayers and love are already
+      the greatest gift we could ask for.
+    </p>
+
+    <div className="mt-10 rounded-sm border border-[#C9A227]/30 bg-[#FFFDF8]/5 p-6">
+      <p className="text-[9px] uppercase tracking-[0.3em] text-[#C9A227]">
+        For those who wish to bless us
+      </p>
+
+      <div className="mt-5 space-y-4 text-left">
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.25em] text-[#FFFDF8]/55">Bank / wallet</p>
+          <p className="mt-1 text-lg text-[#FFFDF8]">Fortis mobile</p>
+        </div>
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.25em] text-[#FFFDF8]/55">Account name</p>
+          <p className="mt-1 text-lg text-[#FFFDF8]">Gideon</p>
+        </div>
+        <div>
+          <p className="text-[9px] uppercase tracking-[0.25em] text-[#FFFDF8]/55">Account number</p>
+          <div className="mt-1 flex items-center justify-between gap-3">
+            <p className="text-xl tracking-wider text-[#FFFDF8]">8109239243</p>
+            <button type="button" onClick={() => navigator.clipboard?.writeText("8109239243")} className="rounded-sm border border-[#C9A227]/60 px-4 py-2 text-[9px] uppercase tracking-[0.2em] text-[#C9A227] transition hover:bg-[#C9A227]/10">Copy number</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 {/* Featured personal videos and photo collection */}
 <WeddingMemories />
 
@@ -1124,71 +1188,6 @@ export default function Home() {
     <p className="mt-7 text-[9px] uppercase tracking-[0.25em] text-[#4B2E20]/35">
       We hope to celebrate with you
     </p>
-  </div>
-</section>
-
-
-{/* =====================================================
-    #12 — GIFTS & SUPPORT
-===================================================== */}
-<section className="relative overflow-hidden bg-[#4B2E20] px-5 py-24 text-center">
-  <div className="pointer-events-none absolute inset-0">
-    <div className="absolute left-1/2 top-0 h-32 w-px -translate-x-1/2 bg-[#C9A227]/30" />
-
-    <div className="absolute bottom-0 left-1/2 h-32 w-px -translate-x-1/2 bg-[#C9A227]/30" />
-
-    <span className="absolute left-[15%] top-[25%] text-[#C9A227]/40">
-      ✦
-    </span>
-
-    <span className="absolute right-[15%] bottom-[25%] text-[#C9A227]/40">
-      ✦
-    </span>
-  </div>
-
-  <div className="relative mx-auto max-w-xl">
-    <p className="text-[9px] uppercase tracking-[0.45em] text-[#C9A227]">
-      A little something
-    </p>
-
-    <h2 className="mt-4 font-serif text-4xl text-[#FFFDF8] sm:text-5xl">
-      Gifts & Support
-    </h2>
-
-    <div className="mx-auto my-7 h-px w-16 bg-[#C9A227]" />
-
-    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#C9A227] text-2xl text-[#C9A227]">
-      ♡
-    </div>
-
-    <p className="mx-auto mt-7 max-w-sm font-serif text-lg italic leading-8 text-[#FFFDF8]/70">
-      Your presence, prayers and love are already
-      the greatest gift we could ask for.
-    </p>
-
-    <div className="mt-10 rounded-sm border border-[#C9A227]/30 bg-[#FFFDF8]/5 p-6">
-      <p className="text-[9px] uppercase tracking-[0.3em] text-[#C9A227]">
-        For those who wish to bless us
-      </p>
-
-      <div className="mt-5 space-y-4 text-left">
-        <div>
-          <p className="text-[9px] uppercase tracking-[0.25em] text-[#FFFDF8]/55">Bank / wallet</p>
-          <p className="mt-1 text-lg text-[#FFFDF8]">Fortis mobile</p>
-        </div>
-        <div>
-          <p className="text-[9px] uppercase tracking-[0.25em] text-[#FFFDF8]/55">Account name</p>
-          <p className="mt-1 text-lg text-[#FFFDF8]">Gideon</p>
-        </div>
-        <div>
-          <p className="text-[9px] uppercase tracking-[0.25em] text-[#FFFDF8]/55">Account number</p>
-          <div className="mt-1 flex items-center justify-between gap-3">
-            <p className="text-xl tracking-wider text-[#FFFDF8]">8109239243</p>
-            <button type="button" onClick={() => navigator.clipboard?.writeText("8109239243")} className="rounded-sm border border-[#C9A227]/60 px-4 py-2 text-[9px] uppercase tracking-[0.2em] text-[#C9A227] transition hover:bg-[#C9A227]/10">Copy number</button>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 

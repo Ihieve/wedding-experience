@@ -431,6 +431,12 @@ button.wedding-memory-slide:focus-visible {
 .dark-theme .guestbook-status--error { color: #fbe0da !important; background-color: rgba(138, 42, 30, 0.4) !important; border-color: rgba(240, 140, 120, 0.45); }
 .dark-theme .wedding-memory-slide { background: #172923; border-color: rgba(201, 162, 39, 0.4); }
 .dark-theme .wedding-memory-slide figcaption { color: #f1e7d5; }
+/* Emerald labels (#064E3B) disappear on the dark backgrounds; lighten them in dark mode.
+   Matches the plain text colour only (not hover:), and leaves elements with their own dark: colour alone. */
+.dark-theme [class^="text-[#064E3B]"]:not([class*="dark:text-"]),
+.dark-theme [class*=" text-[#064E3B]"]:not([class*="dark:text-"]) {
+  color: #8fd3b5 !important;
+}
 
 
 /* Compact theme switch and floating wedding music control. */
